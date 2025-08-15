@@ -5,6 +5,7 @@ import { startServerAndCreateNextHandler } from '@as-integrations/next';
 import SchemaBuilder from '@pothos/core';
 import DrizzlePlugin from '@pothos/plugin-drizzle';
 import { getTableConfig } from 'drizzle-orm/pg-core';
+import { NextRequest } from 'next/server';
 
 type DrizzleRelations = typeof relations
 export interface PothosTypes {
@@ -37,4 +38,10 @@ const server = new ApolloServer({
 
 const handler = startServerAndCreateNextHandler(server);
 
-export { handler as GET, handler as POST };
+export async function GET(request: NextRequest) {
+  return handler(request);
+}
+
+export async function POST(request: NextRequest) {
+  return handler(request);
+}
