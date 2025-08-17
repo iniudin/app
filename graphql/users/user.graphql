@@ -1,0 +1,43 @@
+### getUser
+query getUser($id: ID!) {
+  user(id: $id) {
+    id
+    name
+    email
+    createdAt
+    updatedAt
+  }
+}
+
+### getUsers
+query getUsers {
+  users {
+    id
+    name
+    email
+    createdAt
+    updatedAt
+  }
+}
+
+### createUser
+mutation createUser($input: CreateUserInput!) {
+  createUser(input: $input) {
+    id
+    name
+    email
+    createdAt
+    updatedAt
+  }
+}
+
+### updateUser
+mutation updateUser($input: UpdateUserInput!) {
+  updateUser(input: $input) {
+    id
+    name
+    email
+    createdAt
+    updatedAt
+  }
+}

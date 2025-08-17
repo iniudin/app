@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ApolloWrapper } from "@/app/apollo";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +29,37 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <ApolloWrapper>
+          <div className="flex min-h-screen">
+            {/* Sidebar */}
+            <aside className="w-64 bg-gray-900 text-white p-4 space-y-4">
+              <h2 className="text-xl font-bold">My App</h2>
+              <nav className="space-y-2">
+                <Link
+                  href="/"
+                  className="block rounded-lg px-3 py-2 hover:bg-gray-700"
+                >
+                  Dashboard
+                </Link>
+                <Link
+                  href="/users"
+                  className="block rounded-lg px-3 py-2 hover:bg-gray-700"
+                >
+                  Users
+                </Link>
+                <Link
+                  href="/settings"
+                  className="block rounded-lg px-3 py-2 hover:bg-gray-700"
+                >
+                  Settings
+                </Link>
+              </nav>
+            </aside>
+
+            {/* Main content */}
+            <main className="flex-1 bg-gray-50 p-6">{children}</main>
+          </div>
+        </ApolloWrapper>
       </body>
     </html>
   );
